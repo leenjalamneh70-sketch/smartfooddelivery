@@ -223,7 +223,7 @@ class OrderServiceTest {
     @Test
     void testPreparingOrderCannotBeCancelled() {
         Order order = placeValidOrder();
-        order.setStatus(OrderStatus.PREPARING);
+        OrderTestHelper.advanceTo(order, OrderStatus.PREPARING);
 
         assertFalse(service.cancelOrder(order));
         assertEquals(

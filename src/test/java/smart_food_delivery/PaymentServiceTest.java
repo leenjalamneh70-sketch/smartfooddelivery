@@ -48,7 +48,7 @@ class PaymentServiceTest {
     @Test
     void testValidCashPayment() {
 
-        order.setStatus(OrderStatus.DELIVERED);
+    	OrderTestHelper.advanceTo(order, OrderStatus.DELIVERED);
 
         assertTrue(paymentService.processCashPayment(order, 110));
         assertEquals(PaymentStatus.PAID, order.getPaymentStatus());
@@ -58,7 +58,7 @@ class PaymentServiceTest {
     @Test
     void testInvalidPaymentAmount() {
 
-        order.setStatus(OrderStatus.DELIVERED);
+    	OrderTestHelper.advanceTo(order, OrderStatus.DELIVERED);
 
         assertFalse(paymentService.processCashPayment(order, 50));
         assertEquals(PaymentStatus.UNPAID, order.getPaymentStatus());
@@ -74,7 +74,7 @@ class PaymentServiceTest {
     @Test
     void testDuplicatePaymentRejected() {
 
-        order.setStatus(OrderStatus.DELIVERED);
+    	OrderTestHelper.advanceTo(order, OrderStatus.DELIVERED);
 
         assertTrue(paymentService.processCashPayment(order, 110));
         assertFalse(paymentService.processCashPayment(order, 110));

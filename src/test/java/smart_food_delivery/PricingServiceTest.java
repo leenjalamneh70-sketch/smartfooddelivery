@@ -107,7 +107,7 @@ class PricingServiceTest {
     @Test
     void testDeliveredOrderCannotBeRepriced() {
 
-        order.setStatus(OrderStatus.DELIVERED);
+    	OrderTestHelper.advanceTo(order, OrderStatus.DELIVERED);
 
         assertThrows(IllegalStateException.class, () ->
             service.calculateFinalBill(
@@ -271,4 +271,56 @@ class PricingServiceTest {
             )
         );
     }
+
+@Test
+void testCustomDiscountStrategy() {
+
+    PromotionalPricing promotion =
+            new PromotionalPricing(
+                    new PercentageDiscountStrategy(0.20));
+
+    assertEquals(80.0,
+            promotion.calculatePrice(100.0), 0.001);
+
+    assertEquals(90.0,
+            service.calculateFinalBill(
+                    order, promotion, 5), 0.001);
+}
+
+@Test
+void testPromotionalPricingDelegatesToDiscountStrategy() {
+
+    DiscountStrategy discount = mock(DiscountStrategy.class);
+
+    when(discount.applyDiscount(100.0)).thenReturn(85.0);
+
+    PromotionalPricing promotion =
+            new PromotionalPricing(discount);
+
+    assertEquals(85.0,
+            promotion.calculatePrice(100.0), 0.001);
+
+    verify(discount).applyDiscount(100.0);
+}
+
+@Test
+void testInvalidDiscountRatesAndNullStrategyRejected() {
+
+    assertThrows(IllegalArgumentException.class,
+            () -> new PercentageDiscountStrategy(-0.1));
+
+    assertThrows(IllegalArgumentException.class,
+            () -> new PercentageDiscountStrategy(1.1));
+
+    assertThrows(IllegalArgumentException.class,
+            () -> new PercentageDiscountStrategy(Double.NaN));
+
+    assertThrows(IllegalArgumentException.class,
+            () -> new PercentageDiscountStrategy(
+                    Double.POSITIVE_INFINITY));
+
+    assertThrows(IllegalArgumentException.class,
+            () -> new PromotionalPricing(null));
+}
+
 }

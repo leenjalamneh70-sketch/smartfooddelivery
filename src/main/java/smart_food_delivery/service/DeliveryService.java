@@ -1,6 +1,9 @@
 
 package smart_food_delivery.service;
 
+
+import java.util.Map;
+import java.util.IdentityHashMap;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,9 +27,17 @@ public class DeliveryService {
 
     private DriverSelectionStrategy strategy;
     private NotificationService notificationService;
-
+    private final EmailNotificationService emailNotificationService;
     // Registered observers for order-related events.
     private final List<OrderObserver> observers = new ArrayList<>();
+
+    private final Map<Order, List<OrderObserver>> customerObservers =
+        new IdentityHashMap<>();
+
+    private final Map<Restaurant, List<OrderObserver>> restaurantObservers =
+        new IdentityHashMap<>();
+
+
 
     /**
      * Creates a delivery service with a driver selection
@@ -36,18 +47,37 @@ public class DeliveryService {
      * @param notificationService service used for notifications
      * @throws IllegalArgumentException if a dependency is null
      */
-    public DeliveryService(
-            DriverSelectionStrategy strategy,
-            NotificationService notificationService) {
 
-        if (strategy == null || notificationService == null) {
-            throw new IllegalArgumentException(
+/**
+ * Original constructor kept for compatibility
+ * with existing tests and system components.
+ */
+public DeliveryService(
+        DriverSelectionStrategy strategy,
+        NotificationService notificationService) {
+
+    this(strategy, notificationService, null);
+}
+
+/**
+ * Creates a delivery service with optional
+ * real email notifications.
+ */
+public DeliveryService(
+        DriverSelectionStrategy strategy,
+        NotificationService notificationService,
+        EmailNotificationService emailNotificationService) {
+
+    if (strategy == null || notificationService == null) {
+        throw new IllegalArgumentException(
                 "Services cannot be null");
-        }
-
-        this.strategy = strategy;
-        this.notificationService = notificationService;
     }
+
+    this.strategy = strategy;
+    this.notificationService = notificationService;
+    this.emailNotificationService = emailNotificationService;
+}
+
 
     /**
      * Registers an observer for order-related events.
@@ -88,12 +118,81 @@ public class DeliveryService {
      *
      * @param message notification message
      */
-    private void notifyObservers(String message) {
 
-        for (OrderObserver observer : new ArrayList<>(observers)) {
+
+private void notifyObservers(Order order, String message) {
+
+    // Global observers
+    for (OrderObserver observer : new ArrayList<>(observers)) {
+        observer.update(message);
+    }
+
+    // Customer observers
+    List<OrderObserver> customers = customerObservers.get(order);
+
+    if (customers != null) {
+        for (OrderObserver observer : new ArrayList<>(customers)) {
             observer.update(message);
         }
     }
+
+    // Restaurant observers
+    if (order != null && order.getRestaurant() != null) {
+
+        List<OrderObserver> restaurants =
+                restaurantObservers.get(order.getRestaurant());
+
+        if (restaurants != null) {
+            for (OrderObserver observer : new ArrayList<>(restaurants)) {
+                observer.update(message);
+            }
+        }
+    }
+}
+
+
+
+/**
+ * Sends a real email notification to the customer
+ * when email notifications are enabled.
+ */
+private void sendCustomerEmail(
+        Order order, String subject, String message) {
+
+    if (emailNotificationService == null) {
+        return;
+    }
+
+    if (order.getCustomerEmail() == null
+            || order.getCustomerEmail().isBlank()) {
+        throw new IllegalStateException(
+                "Customer email is missing for order #"
+                        + order.getId());
+    }
+
+    emailNotificationService.sendEmail(
+            order.getCustomerEmail(),
+            subject,
+            message);
+}
+
+
+/**
+ * Attempts to send an email without interrupting
+ * the delivery workflow if sending fails.
+ */
+private void sendCustomerEmailSafely(
+        Order order, String subject, String message) {
+
+    try {
+        sendCustomerEmail(order, subject, message);
+
+    } catch (IllegalStateException e) {
+        System.err.println(
+                "Email notification failed for order #"
+                + order.getId() + ": " + e.getMessage());
+    }
+}
 
     /**
      * Assigns an eligible driver to an order.
@@ -151,6 +250,14 @@ public class DeliveryService {
                 || !driver.canDeliver(distance, orderSize)) {
             return false;
         }
+        if (emailNotificationService != null
+                && (order.getCustomerEmail() == null
+                    || order.getCustomerEmail().isBlank())) {
+
+            throw new IllegalStateException(
+                    "Customer email is missing for order #"
+                            + order.getId());
+        }
 
         order.setAssignedDriver(driver);
         driver.setAvailable(false);
@@ -160,10 +267,22 @@ public class DeliveryService {
         String message = "Driver " + driver.getName()
                 + " assigned to order #" + order.getId();
 
-        notificationService.sendNotification(message);
-        notifyObservers(message);
 
-        return true;
+notificationService.sendNotification(message);
+notifyObservers(order, message);
+
+sendCustomerEmail(
+        order,
+        "Driver Assigned - Order #" + order.getId(),
+        "Hello,\n\n"
+        + "A delivery driver has been assigned to your order #"
+        + order.getId() + ".\n"
+        + "Driver: " + driver.getName() + "\n\n"
+        + "Thank you for using Smart Food Delivery!"
+);
+
+return true;
+
     }
 
     /**
@@ -244,6 +363,18 @@ public class DeliveryService {
                 "Invalid status transition");
         }
 
+if (emailNotificationService != null
+        && (newStatus == OrderStatus.OUT_FOR_DELIVERY
+            || newStatus == OrderStatus.DELIVERED)
+        && (order.getCustomerEmail() == null
+            || order.getCustomerEmail().isBlank())) {
+
+    throw new IllegalStateException(
+            "Customer email is missing for order #"
+                    + order.getId());
+}
+
+
         order.setStatus(newStatus);
 
         // Notify the existing notification service
@@ -252,7 +383,32 @@ public class DeliveryService {
                 + " status changed to " + newStatus;
 
         notificationService.sendNotification(message);
-        notifyObservers(message);
+        notifyObservers(order, message);
+
+if (newStatus == OrderStatus.OUT_FOR_DELIVERY) {
+
+    sendCustomerEmail(
+            order,
+            "Out for Delivery - Order #" + order.getId(),
+            "Hello,\n\n"
+            + "Your order #" + order.getId()
+            + " is now out for delivery.\n"
+            + "Your driver is on the way!\n\n"
+            + "Thank you for using Smart Food Delivery!"
+    );
+
+} else if (newStatus == OrderStatus.DELIVERED) {
+
+    sendCustomerEmail(
+            order,
+            "Order Delivered - Order #" + order.getId(),
+            "Hello,\n\n"
+            + "Your order #" + order.getId()
+            + " has been delivered successfully.\n\n"
+            + "Thank you for using Smart Food Delivery!"
+    );
+}
+
 
         // Make the driver available after delivery.
         if (newStatus == OrderStatus.DELIVERED) {
@@ -262,4 +418,75 @@ public class DeliveryService {
             }
         }
     }
+
+public void addCustomerObserver(
+        Order order, OrderObserver observer) {
+
+    if (order == null || observer == null) {
+        throw new IllegalArgumentException(
+                "Order and customer observer cannot be null");
+    }
+
+    List<OrderObserver> subscribers = customerObservers.get(order);
+
+    if (subscribers == null) {
+        subscribers = new ArrayList<>();
+        customerObservers.put(order, subscribers);
+    }
+
+    if (!subscribers.contains(observer)) {
+        subscribers.add(observer);
+    }
+}
+
+public void removeCustomerObserver(
+        Order order, OrderObserver observer) {
+
+    List<OrderObserver> subscribers = customerObservers.get(order);
+
+    if (subscribers != null) {
+        subscribers.remove(observer);
+
+        if (subscribers.isEmpty()) {
+            customerObservers.remove(order);
+        }
+    }
+}
+
+public void addRestaurantObserver(
+        Restaurant restaurant, OrderObserver observer) {
+
+    if (restaurant == null || observer == null) {
+        throw new IllegalArgumentException(
+                "Restaurant and observer cannot be null");
+    }
+
+    List<OrderObserver> subscribers =
+            restaurantObservers.get(restaurant);
+
+    if (subscribers == null) {
+        subscribers = new ArrayList<>();
+        restaurantObservers.put(restaurant, subscribers);
+    }
+
+    if (!subscribers.contains(observer)) {
+        subscribers.add(observer);
+    }
+}
+
+public void removeRestaurantObserver(
+        Restaurant restaurant, OrderObserver observer) {
+
+    List<OrderObserver> subscribers =
+            restaurantObservers.get(restaurant);
+
+    if (subscribers != null) {
+        subscribers.remove(observer);
+
+        if (subscribers.isEmpty()) {
+            restaurantObservers.remove(restaurant);
+        }
+    }
+}
+
 }

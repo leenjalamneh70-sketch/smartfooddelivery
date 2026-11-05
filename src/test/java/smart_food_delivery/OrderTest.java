@@ -243,4 +243,31 @@ class OrderTest {
 
         assertEquals(1, order.getItems().size());
     }
+    @Test
+    void testDeliveredOrderCannotBeModified() {
+
+        Driver driver = new Driver("Ali", true, 3, 10);
+        order.setAssignedDriver(driver);
+
+        order.setStatus(OrderStatus.CONFIRMED);
+        order.setStatus(OrderStatus.PREPARING);
+        order.setStatus(OrderStatus.READY);
+        order.setStatus(OrderStatus.OUT_FOR_DELIVERY);
+        order.setStatus(OrderStatus.DELIVERED);
+
+        assertThrows(IllegalStateException.class, () ->
+            order.setAssignedDriver(driver));
+
+        assertThrows(IllegalStateException.class, () ->
+            order.setDeliveryDistance(5.0));
+
+        assertThrows(IllegalStateException.class, () ->
+            order.setDeliveryFee(10.0));
+
+        assertThrows(IllegalStateException.class, () ->
+            order.setFinalBill(120.0));
+
+        assertThrows(IllegalStateException.class, () ->
+            order.setCustomerEmail("test@example.com"));
+    }
 }

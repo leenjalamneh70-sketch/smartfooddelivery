@@ -77,7 +77,7 @@ class OrderStatusTest {
     @Test
     void testDeliveredOrderCannotChangeStatus() {
 
-        order.setStatus(OrderStatus.DELIVERED);
+    	OrderTestHelper.advanceTo(order, OrderStatus.DELIVERED);
 
         assertThrows(IllegalStateException.class, () ->
             service.updateOrderStatus(

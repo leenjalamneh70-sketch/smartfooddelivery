@@ -5,52 +5,58 @@ package smart_food_delivery.domain;
  * Represents a user in the Smart Food Delivery
  * Management System.
  *
- * Stores the user's username, password, and role.
+ * Stores username, password, role, and email.
  */
 public class User {
 
     private String password;
     private String username;
     private String role;
+    private String email;
 
     /**
-     * Creates a new user with login information
-     * and a specified role.
-     *
-     * @param username the user's username
-     * @param password the user's password
-     * @param role the user's role in the system
+     * Original constructor kept for compatibility
+     * with existing login tests.
      */
     public User(String username, String password, String role) {
-        this.password = password;
         this.username = username;
+        this.password = password;
         this.role = role;
+        this.email = null;
     }
 
     /**
-     * Returns the user's password.
-     *
-     * @return the user's password
+     * Creates a user with a saved email address.
      */
+    public User(String username, String password,
+                String role, String email) {
+
+        this(username, password, role);
+
+        if (email == null || email.isBlank()
+                || !email.matches(
+                    "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+            throw new IllegalArgumentException(
+                "Invalid user email address");
+        }
+
+        this.email = email.trim();
+    }
+
     public String getPassword() {
         return password;
     }
 
-    /**
-     * Returns the user's username.
-     *
-     * @return the user's username
-     */
     public String getUsername() {
         return username;
     }
 
-    /**
-     * Returns the user's role.
-     *
-     * @return the user's role
-     */
     public String getRole() {
         return role;
     }
+
+    public String getEmail() {
+        return email;
+    }
 }
+

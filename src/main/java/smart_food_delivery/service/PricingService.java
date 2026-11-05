@@ -18,15 +18,24 @@ import smart_food_delivery.domain.PaymentStatus;
  */
 public class PricingService {
 
-    private DeliveryCostService deliveryCostService;
 
-    /**
-     * Creates a pricing service with a delivery
-     * cost calculation service.
-     */
-    public PricingService() {
-        this.deliveryCostService = new DeliveryCostService();
+private final DeliveryCostService deliveryCostService;
+
+public PricingService() {
+    this(new DeliveryCostService());
+}
+
+public PricingService(
+        DeliveryCostService deliveryCostService) {
+
+    if (deliveryCostService == null) {
+        throw new IllegalArgumentException(
+            "Delivery cost service cannot be null");
     }
+
+    this.deliveryCostService = deliveryCostService;
+}
+
 
     /**
      * Calculates the final bill for an order.

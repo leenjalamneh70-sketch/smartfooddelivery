@@ -227,7 +227,7 @@ class DeliveryServiceTest {
     @Test
     void testDeliveredOrderAssignmentRejected() {
 
-        order.setStatus(OrderStatus.DELIVERED);
+    	OrderTestHelper.advanceTo(order, OrderStatus.DELIVERED);
 
         assertFalse(service.assignDriver(
                 order,
@@ -352,7 +352,7 @@ class DeliveryServiceTest {
     @Test
     void testDeliveredOrderCannotChangeStatus() {
 
-        order.setStatus(OrderStatus.DELIVERED);
+    	OrderTestHelper.advanceTo(order, OrderStatus.DELIVERED);
 
         assertThrows(IllegalStateException.class, () ->
                 service.updateOrderStatus(
@@ -372,7 +372,7 @@ class DeliveryServiceTest {
     @Test
     void testPreparingCannotSkipToDelivered() {
 
-        order.setStatus(OrderStatus.PREPARING);
+    	OrderTestHelper.advanceTo(order, OrderStatus.PREPARING);
 
         assertThrows(IllegalStateException.class, () ->
                 service.updateOrderStatus(
@@ -382,7 +382,7 @@ class DeliveryServiceTest {
     @Test
     void testReadyCannotDeliverWithoutDriver() {
 
-        order.setStatus(OrderStatus.READY);
+    	OrderTestHelper.advanceTo(order, OrderStatus.READY);
 
         assertThrows(IllegalStateException.class, () ->
                 service.updateOrderStatus(
@@ -394,7 +394,7 @@ class DeliveryServiceTest {
     @Test
     void testOutForDeliveryCannotGoBackToReady() {
 
-        order.setStatus(OrderStatus.OUT_FOR_DELIVERY);
+    	OrderTestHelper.advanceTo(order, OrderStatus.OUT_FOR_DELIVERY);
 
         assertThrows(IllegalStateException.class, () ->
                 service.updateOrderStatus(

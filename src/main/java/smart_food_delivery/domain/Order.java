@@ -16,21 +16,45 @@ import java.util.List;
  * ExpressOrder, and ScheduledOrder.
  */
 public class Order {
+	
 
+    /** Unique identifier of the order. */
     private int id;
+
+    /** Restaurant that prepares the order. */
     private Restaurant restaurant;
+
+    /** Items included in the order. */
     private List<OrderItem> items;
+
+    /** Address the order is delivered to. */
     private String deliveryAddress;
+
+    /** Delivery zone of the order. */
     private String deliveryZone;
 
+    /** Email address of the customer who placed the order. */
+    private String customerEmail;
+    
+    /** Current lifecycle status of the order. */
     private OrderStatus status;
+
+    /** Driver assigned to deliver the order, or null. */
     private Driver assignedDriver;
 
+    /** Delivery distance in kilometers. */
     private double deliveryDistance;
+
+    /** Delivery fee charged for the order. */
     private double deliveryFee;
+
+    /** Final amount the customer has to pay. */
     private double finalBill;
 
+    /** Current payment status of the order. */
     private PaymentStatus paymentStatus;
+
+    /** Payment method used, or null if unpaid. */
     private String paymentMethod;
 
     /**
@@ -122,18 +146,68 @@ public class Order {
     }
 
     /**
-     * Updates the order status.
+     * Updates the order status if the transition is allowed.
      *
-     * @param status the new order status
-     * @throws IllegalArgumentException if status is null
+     * Valid transitions: PENDING to CONFIRMED or CANCELLED,
+     * CONFIRMED to PREPARING, PREPARING to READY, READY to
+     * OUT_FOR_DELIVERY (only with an assigned driver), and
+     * OUT_FOR_DELIVERY to DELIVERED.
+     *
+     * @param newStatus the new order status
+     * @throws IllegalArgumentException if newStatus is null
+     * @throws IllegalStateException if the order is delivered
+     *         or cancelled, or the transition is not allowed
      */
-    public void setStatus(OrderStatus status) {
-        if (status == null) {
-            throw new IllegalArgumentException("Status cannot be null");
-        }
-        this.status = status;
-    }
+    public void setStatus(OrderStatus newStatus) {
 
+        if (newStatus == null) {
+            throw new IllegalArgumentException(
+                    "Status cannot be null");
+        }
+
+        if (status == OrderStatus.DELIVERED
+                || status == OrderStatus.CANCELLED) {
+            throw new IllegalStateException(
+                    "Completed or cancelled orders cannot be modified");
+        }
+
+        boolean valid = false;
+
+        switch (status) {
+
+            case PENDING:
+                valid = newStatus == OrderStatus.CONFIRMED
+                        || newStatus == OrderStatus.CANCELLED;
+                break;
+
+            case CONFIRMED:
+                valid = newStatus == OrderStatus.PREPARING;
+                break;
+
+            case PREPARING:
+                valid = newStatus == OrderStatus.READY;
+                break;
+
+            case READY:
+                valid = newStatus == OrderStatus.OUT_FOR_DELIVERY
+                        && assignedDriver != null;
+                break;
+
+            case OUT_FOR_DELIVERY:
+                valid = newStatus == OrderStatus.DELIVERED;
+                break;
+
+            default:
+                valid = false;
+        }
+
+        if (!valid) {
+            throw new IllegalStateException(
+                    "Invalid order status transition");
+        }
+
+        this.status = newStatus;
+    }
     /**
      * Returns the driver assigned to the order.
      *
@@ -148,7 +222,14 @@ public class Order {
      *
      * @param driver the driver to assign
      */
+    private void ensureOrderNotDelivered() {
+        if (status == OrderStatus.DELIVERED) {
+            throw new IllegalStateException(
+                "Delivered orders cannot be modified");
+        }
+    }
     public void setAssignedDriver(Driver driver) {
+        ensureOrderNotDelivered();
         this.assignedDriver = driver;
     }
 
@@ -186,6 +267,7 @@ public class Order {
      *         is negative, infinite, or NaN
      */
     public void setDeliveryDistance(double distance) {
+    	ensureOrderNotDelivered();
         if (Double.isNaN(distance) || Double.isInfinite(distance)
                 || distance < 0) {
             throw new IllegalArgumentException("Invalid distance");
@@ -211,6 +293,8 @@ public class Order {
      *         is negative, infinite, or NaN
      */
     public void setDeliveryFee(double deliveryFee) {
+        ensureOrderNotDelivered();
+
         if (Double.isNaN(deliveryFee) || Double.isInfinite(deliveryFee)
                 || deliveryFee < 0) {
             throw new IllegalArgumentException("Invalid delivery fee");
@@ -236,14 +320,16 @@ public class Order {
      *         is negative, infinite, or NaN
      */
     public void setFinalBill(double finalBill) {
+        ensureOrderNotDelivered();
+
         if (Double.isNaN(finalBill) || Double.isInfinite(finalBill)
                 || finalBill < 0) {
             throw new IllegalArgumentException("Invalid final bill");
         }
 
         this.finalBill = finalBill;
+        
     }
-
     /**
      * Returns the current payment status.
      *
@@ -262,6 +348,32 @@ public class Order {
         return paymentMethod;
     }
 
+
+/**
+ * Returns the customer's email address.
+ */
+public String getCustomerEmail() {
+    return customerEmail;
+}
+
+/**
+ * Sets the customer's email address.
+ */
+public void setCustomerEmail(String customerEmail) {
+    ensureOrderNotDelivered();
+
+    if (customerEmail == null
+            || customerEmail.isBlank()
+            || !customerEmail.matches(
+                    "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+
+        throw new IllegalArgumentException(
+                "Invalid customer email address");
+    }
+
+    this.customerEmail = customerEmail.trim();
+}
+
     /**
      * Marks the order as paid using the specified
      * payment method.
@@ -278,4 +390,5 @@ public class Order {
         this.paymentMethod = method;
         this.paymentStatus = PaymentStatus.PAID;
     }
+    
 }
