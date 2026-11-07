@@ -1,0 +1,235 @@
+<mxfile host="Electron" agent="ChatGPT">
+  <diagram id="projectuml" name="Complete UML Class Diagram">
+    <mxGraphModel dx="6867" dy="4173" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1800" pageHeight="3600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="layer_frame_0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#B89DFA;strokeWidth=2;verticalAlign=top;align=center;spacingTop=7;fontFamily=Helvetica;fontSize=21;fontStyle=1;fontColor=#B89DFA;container=0;collapsible=0;connectable=0;" value="Presentation Layer" vertex="1">
+          <mxGeometry height="139" width="310" x="365" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="layer_frame_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#F2C76A;strokeWidth=2;verticalAlign=top;align=center;spacingTop=7;fontFamily=Helvetica;fontSize=21;fontStyle=1;fontColor=#F2C76A;container=0;collapsible=0;connectable=0;" value="Repository Layer" vertex="1">
+          <mxGeometry height="123" width="310" x="365" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="layer_frame_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#85B8F4;strokeWidth=2;verticalAlign=top;align=center;spacingTop=7;fontFamily=Helvetica;fontSize=21;fontStyle=1;fontColor=#85B8F4;container=0;collapsible=0;connectable=0;" value="Domain Layer" vertex="1">
+          <mxGeometry height="1272" width="855" x="335" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="layer_frame_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8AD4A0;strokeWidth=2;verticalAlign=top;align=center;spacingTop=7;fontFamily=Helvetica;fontSize=21;fontStyle=1;fontColor=#8AD4A0;container=0;collapsible=0;connectable=0;" value="Service Layer &amp; Design Patterns" vertex="1">
+          <mxGeometry height="1675" width="855" x="335" y="1616" as="geometry" />
+        </mxCell>
+        <mxCell id="BicycleDriver" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="BicycleDriver" vertex="1">
+          <mxGeometry height="58" width="170" x="435.8" y="660.2" as="geometry" />
+        </mxCell>
+        <mxCell id="CarDriver" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="CarDriver" vertex="1">
+          <mxGeometry height="58" width="170" x="435.8" y="382.2" as="geometry" />
+        </mxCell>
+        <mxCell id="Driver" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="Driver" vertex="1">
+          <mxGeometry height="58" width="170" x="939" y="521.2" as="geometry" />
+        </mxCell>
+        <mxCell id="ElectricVehicleDriver" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="ElectricVehicleDriver" vertex="1">
+          <mxGeometry height="58" width="234.8" x="403.4" y="474.8" as="geometry" />
+        </mxCell>
+        <mxCell id="ExpressOrder" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="ExpressOrder" vertex="1">
+          <mxGeometry height="58" width="170" x="435.8" y="1347" as="geometry" />
+        </mxCell>
+        <mxCell id="MenuItem" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="MenuItem" vertex="1">
+          <mxGeometry height="58" width="170" x="435.8" y="752.8" as="geometry" />
+        </mxCell>
+        <mxCell id="MotorcycleDriver" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="MotorcycleDriver" vertex="1">
+          <mxGeometry height="58" width="194.9" x="423.4" y="567.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Order" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="Order" vertex="1">
+          <mxGeometry height="58" width="170" x="939" y="1347" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderItem" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="OrderItem" vertex="1">
+          <mxGeometry height="58" width="170" x="435.8" y="938" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderStatus" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="«enum»&#xa;OrderStatus" vertex="1">
+          <mxGeometry height="60.7" width="170" x="435.8" y="1038.9" as="geometry" />
+        </mxCell>
+        <mxCell id="PaymentStatus" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="«enum»&#xa;PaymentStatus" vertex="1">
+          <mxGeometry height="60.7" width="174.1" x="433.8" y="1150.7" as="geometry" />
+        </mxCell>
+        <mxCell id="Restaurant" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="Restaurant" vertex="1">
+          <mxGeometry height="58" width="170" x="435.8" y="1254.3" as="geometry" />
+        </mxCell>
+        <mxCell id="ScheduledOrder" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="ScheduledOrder" vertex="1">
+          <mxGeometry height="58" width="186.9" x="427.4" y="845.5" as="geometry" />
+        </mxCell>
+        <mxCell id="StandardOrder" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="StandardOrder" vertex="1">
+          <mxGeometry height="58" width="170.9" x="435.4" y="1439.6" as="geometry" />
+        </mxCell>
+        <mxCell id="User" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="User" vertex="1">
+          <mxGeometry height="58" width="170" x="435.8" y="1532.2" as="geometry" />
+        </mxCell>
+        <mxCell id="ConsoleNotificationService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="ConsoleNotificationService" vertex="1">
+          <mxGeometry height="58" width="300.3" x="370.7" y="1648.9" as="geometry" />
+        </mxCell>
+        <mxCell id="ConsoleOrderObserver" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="ConsoleOrderObserver" vertex="1">
+          <mxGeometry height="58" width="255.6" x="393.1" y="2112.1" as="geometry" />
+        </mxCell>
+        <mxCell id="CustomerOrderObserver" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="CustomerOrderObserver" vertex="1">
+          <mxGeometry height="58" width="269.9" x="385.9" y="2204.7" as="geometry" />
+        </mxCell>
+        <mxCell id="DeliveryCostService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="DeliveryCostService" vertex="1">
+          <mxGeometry height="58" width="228.4" x="406.6" y="1926.7" as="geometry" />
+        </mxCell>
+        <mxCell id="DeliveryService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="DeliveryService" vertex="1">
+          <mxGeometry height="58" width="180.5" x="430.6" y="2019.4" as="geometry" />
+        </mxCell>
+        <mxCell id="DriverOrderObserver" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="DriverOrderObserver" vertex="1">
+          <mxGeometry height="58" width="233.2" x="404.2" y="1741.4" as="geometry" />
+        </mxCell>
+        <mxCell id="DriverSelectionStrategy" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="«interface»&#xa;DriverSelectionStrategy" vertex="1">
+          <mxGeometry height="60.7" width="265.1" x="891.4" y="2361.4" as="geometry" />
+        </mxCell>
+        <mxCell id="ExpressPricing" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="ExpressPricing" vertex="1">
+          <mxGeometry height="58" width="177.3" x="432.2" y="3038.4" as="geometry" />
+        </mxCell>
+        <mxCell id="FastestDriverStrategy" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="FastestDriverStrategy" vertex="1">
+          <mxGeometry height="58" width="244.4" x="398.6" y="2389.9" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="LoginService" vertex="1">
+          <mxGeometry height="58" width="170" x="435.8" y="3131.1" as="geometry" />
+        </mxCell>
+        <mxCell id="NearestDriverStrategy" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="NearestDriverStrategy" vertex="1">
+          <mxGeometry height="58" width="247.6" x="397" y="2297.3" as="geometry" />
+        </mxCell>
+        <mxCell id="NormalPricing" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="NormalPricing" vertex="1">
+          <mxGeometry height="58" width="170" x="435.8" y="2853.1" as="geometry" />
+        </mxCell>
+        <mxCell id="NotificationService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="«interface»&#xa;NotificationService" vertex="1">
+          <mxGeometry height="60.7" width="215.6" x="916.1" y="1657.1" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderObserver" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="«interface»&#xa;OrderObserver" vertex="1">
+          <mxGeometry height="60.7" width="170.9" x="938.5" y="1919" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="OrderService" vertex="1">
+          <mxGeometry height="58" width="170" x="435.8" y="2667.9" as="geometry" />
+        </mxCell>
+        <mxCell id="PaymentService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="PaymentService" vertex="1">
+          <mxGeometry height="58" width="185.3" x="428.2" y="2760.5" as="geometry" />
+        </mxCell>
+        <mxCell id="PeakHourPricing" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="PeakHourPricing" vertex="1">
+          <mxGeometry height="58" width="193.3" x="424.2" y="2482.6" as="geometry" />
+        </mxCell>
+        <mxCell id="PricingService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="PricingService" vertex="1">
+          <mxGeometry height="58" width="170" x="435.8" y="2945.8" as="geometry" />
+        </mxCell>
+        <mxCell id="PricingStrategy" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="«interface»&#xa;PricingStrategy" vertex="1">
+          <mxGeometry height="60.7" width="178.9" x="934.5" y="2743.2" as="geometry" />
+        </mxCell>
+        <mxCell id="PromotionalPricing" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="PromotionalPricing" vertex="1">
+          <mxGeometry height="58" width="217.2" x="412.2" y="2575.2" as="geometry" />
+        </mxCell>
+        <mxCell id="RestaurantOrderObserver" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="RestaurantOrderObserver" vertex="1">
+          <mxGeometry height="58" width="284.3" x="378.7" y="1834.1" as="geometry" />
+        </mxCell>
+        <mxCell id="RestaurantService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="RestaurantService" vertex="1">
+          <mxGeometry height="58" width="209.2" x="416.2" y="3223.7" as="geometry" />
+        </mxCell>
+        <mxCell id="UserRepository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="UserRepository" vertex="1">
+          <mxGeometry height="58" width="180.5" x="430.6" y="265.6" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginUI" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#64748b;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="LoginUI" vertex="1">
+          <mxGeometry height="58" width="170" x="435.8" y="149" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" edge="1" parent="1" source="BicycleDriver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#2563eb;" target="Driver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="CarDriver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#2563eb;" target="Driver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="ElectricVehicleDriver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#2563eb;" target="Driver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="ExpressOrder" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#2563eb;" target="Order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="MotorcycleDriver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#2563eb;" target="Driver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="Order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#64748b;" target="Driver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="Order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#64748b;" target="OrderItem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" edge="1" parent="1" source="Order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#64748b;" target="OrderStatus">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" edge="1" parent="1" source="Order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#64748b;" target="PaymentStatus">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge9" edge="1" parent="1" source="Order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#64748b;" target="Restaurant">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge10" edge="1" parent="1" source="OrderItem" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#64748b;" target="MenuItem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge11" edge="1" parent="1" source="Restaurant" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#64748b;" target="MenuItem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge12" edge="1" parent="1" source="ScheduledOrder" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#2563eb;" target="Order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge13" edge="1" parent="1" source="StandardOrder" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#2563eb;" target="Order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge14" edge="1" parent="1" source="ConsoleNotificationService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#16a34a;dashed=1;" target="NotificationService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge15" edge="1" parent="1" source="ConsoleOrderObserver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#16a34a;dashed=1;" target="OrderObserver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge16" edge="1" parent="1" source="CustomerOrderObserver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#16a34a;dashed=1;" target="OrderObserver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge17" edge="1" parent="1" source="DeliveryService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#64748b;" target="DriverSelectionStrategy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge18" edge="1" parent="1" source="DeliveryService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#64748b;" target="NotificationService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge19" edge="1" parent="1" source="DeliveryService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#64748b;" target="OrderObserver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge20" edge="1" parent="1" source="DriverOrderObserver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#16a34a;dashed=1;" target="OrderObserver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge21" edge="1" parent="1" source="ExpressPricing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#16a34a;dashed=1;" target="PricingStrategy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge22" edge="1" parent="1" source="FastestDriverStrategy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#16a34a;dashed=1;" target="DriverSelectionStrategy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge23" edge="1" parent="1" source="LoginService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#64748b;" target="UserRepository">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge24" edge="1" parent="1" source="NearestDriverStrategy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#16a34a;dashed=1;" target="DriverSelectionStrategy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge25" edge="1" parent="1" source="NormalPricing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#16a34a;dashed=1;" target="PricingStrategy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge26" edge="1" parent="1" source="OrderService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#64748b;" target="Order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge27" edge="1" parent="1" source="PeakHourPricing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#16a34a;dashed=1;" target="PricingStrategy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge28" edge="1" parent="1" source="PricingService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#64748b;" target="DeliveryCostService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge29" edge="1" parent="1" source="PromotionalPricing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#16a34a;dashed=1;" target="PricingStrategy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge30" edge="1" parent="1" source="RestaurantOrderObserver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#16a34a;dashed=1;" target="OrderObserver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge31" edge="1" parent="1" source="UserRepository" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeColor=#64748b;" target="User">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
