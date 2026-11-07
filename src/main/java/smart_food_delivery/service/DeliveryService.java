@@ -37,6 +37,10 @@ public class DeliveryService {
     private final Map<Restaurant, List<OrderObserver>> restaurantObservers =
         new IdentityHashMap<>();
 
+    // A driver observer belongs to the specific order assigned to that driver.
+    private final Map<Order, OrderObserver> assignedDriverObservers =
+        new IdentityHashMap<>();
+
 
 
     /**
@@ -134,6 +138,12 @@ private void notifyObservers(Order order, String message) {
         for (OrderObserver observer : new ArrayList<>(customers)) {
             observer.update(message);
         }
+    }
+
+    // Notify only the observer of this order's assigned driver.
+    OrderObserver assignedDriverObserver = assignedDriverObservers.get(order);
+    if (assignedDriverObserver != null) {
+        assignedDriverObserver.update(message);
     }
 
     // Restaurant observers
@@ -261,6 +271,9 @@ private void sendCustomerEmailSafely(
 
         order.setAssignedDriver(driver);
         driver.setAvailable(false);
+
+        // Subscribe the assigned driver before publishing the assignment event.
+        assignedDriverObservers.put(order, new DriverOrderObserver());
 
         // Notify the existing notification service
         // and all registered observers.
@@ -416,6 +429,8 @@ if (newStatus == OrderStatus.OUT_FOR_DELIVERY) {
             if (order.getAssignedDriver() != null) {
                 order.getAssignedDriver().setAvailable(true);
             }
+            // No more delivery updates are expected for a completed order.
+            assignedDriverObservers.remove(order);
         }
     }
 
