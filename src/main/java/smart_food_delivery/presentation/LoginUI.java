@@ -20,6 +20,7 @@ public class LoginUI {
      * credentials for authentication.
      */
     public LoginUI() {
+    	// No initialization is required.
     }
 
     /**
