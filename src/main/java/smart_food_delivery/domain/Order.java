@@ -232,9 +232,7 @@ public class Order {
     }
 
     /**
-     * Assigns a driver to the order.
-     *
-     * @param driver the driver to assign
+     * Ensures that the order has not been delivered.
      */
     private void ensureOrderNotDelivered() {
         if (status == OrderStatus.DELIVERED) {
@@ -242,6 +240,11 @@ public class Order {
                 "Delivered orders cannot be modified");
         }
     }
+    /**
+     * Assigns a driver to the order.
+     *
+     * @param driver the driver to assign
+     */
     public void setAssignedDriver(Driver driver) {
         ensureOrderNotDelivered();
         this.assignedDriver = driver;
