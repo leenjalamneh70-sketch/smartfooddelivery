@@ -13,10 +13,10 @@ package smart_food_delivery.domain;
  */
 public class Driver {
 
-    private String name;
-    private boolean available;
-    private double distance;
-    private int estimatedMinutes;
+	private final String name;
+	private boolean available;
+	private final double distance;
+	private final int estimatedMinutes;
 
     /**
      * Creates a new delivery driver.
