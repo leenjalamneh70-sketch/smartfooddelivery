@@ -15,106 +15,83 @@ import smart_food_delivery.service.PaymentService;
 /**
  * Tests cash payment processing using Mockito.
  *
- * A mocked Order is used to verify successful
- * payments and the rejection of invalid payments
- * without modifying real order data.
+ * A mocked Order is used to verify successful payments and the rejection of
+ * invalid payments without modifying real order data.
  */
 class PaymentServiceMockitoTest {
 
-    private PaymentService paymentService;
-    private Order mockOrder;
+	private PaymentService paymentService;
+	private Order mockOrder;
 
-    @BeforeEach
-    void setup() {
-        paymentService = new PaymentService();
-        mockOrder = mock(Order.class);
-    }
+	@BeforeEach
+	void setup() {
+		paymentService = new PaymentService();
+		mockOrder = mock(Order.class);
+	}
 
-    @Test
-    void testValidCashPaymentWithMockito() {
+	@Test
+	void testValidCashPaymentWithMockito() {
 
-        when(mockOrder.getPaymentStatus())
-                .thenReturn(PaymentStatus.UNPAID);
+		when(mockOrder.getPaymentStatus()).thenReturn(PaymentStatus.UNPAID);
 
-        when(mockOrder.getStatus())
-                .thenReturn(OrderStatus.DELIVERED);
+		when(mockOrder.getStatus()).thenReturn(OrderStatus.DELIVERED);
 
-        when(mockOrder.getFinalBill())
-                .thenReturn(100.0);
+		when(mockOrder.getFinalBill()).thenReturn(100.0);
 
-        boolean result =
-                paymentService.processCashPayment(
-                        mockOrder, 100.0);
+		boolean result = paymentService.processCashPayment(mockOrder, 100.0);
 
-        assertTrue(result);
+		assertTrue(result);
 
-        verify(mockOrder).markAsPaid("Cash");
-    }
+		verify(mockOrder).markAsPaid("Cash");
+	}
 
-    @Test
-    void testInvalidAmountWithMockito() {
+	@Test
+	void testInvalidAmountWithMockito() {
 
-        when(mockOrder.getPaymentStatus())
-                .thenReturn(PaymentStatus.UNPAID);
+		when(mockOrder.getPaymentStatus()).thenReturn(PaymentStatus.UNPAID);
 
-        when(mockOrder.getStatus())
-                .thenReturn(OrderStatus.DELIVERED);
+		when(mockOrder.getStatus()).thenReturn(OrderStatus.DELIVERED);
 
-        when(mockOrder.getFinalBill())
-                .thenReturn(100.0);
+		when(mockOrder.getFinalBill()).thenReturn(100.0);
 
-        boolean result =
-                paymentService.processCashPayment(
-                        mockOrder, 50.0);
+		boolean result = paymentService.processCashPayment(mockOrder, 50.0);
 
-        assertFalse(result);
+		assertFalse(result);
 
-        verify(mockOrder, never())
-                .markAsPaid(anyString());
-    }
+		verify(mockOrder, never()).markAsPaid(anyString());
+	}
 
-    @Test
-    void testPaymentBeforeDeliveryWithMockito() {
+	@Test
+	void testPaymentBeforeDeliveryWithMockito() {
 
-        when(mockOrder.getPaymentStatus())
-                .thenReturn(PaymentStatus.UNPAID);
+		when(mockOrder.getPaymentStatus()).thenReturn(PaymentStatus.UNPAID);
 
-        when(mockOrder.getStatus())
-                .thenReturn(OrderStatus.PENDING);
+		when(mockOrder.getStatus()).thenReturn(OrderStatus.PENDING);
 
-        boolean result =
-                paymentService.processCashPayment(
-                        mockOrder, 100.0);
+		boolean result = paymentService.processCashPayment(mockOrder, 100.0);
 
-        assertFalse(result);
+		assertFalse(result);
 
-        verify(mockOrder, never())
-                .markAsPaid(anyString());
-    }
+		verify(mockOrder, never()).markAsPaid(anyString());
+	}
 
-    @Test
-    void testAlreadyPaidOrderWithMockito() {
+	@Test
+	void testAlreadyPaidOrderWithMockito() {
 
-        when(mockOrder.getPaymentStatus())
-                .thenReturn(PaymentStatus.PAID);
+		when(mockOrder.getPaymentStatus()).thenReturn(PaymentStatus.PAID);
 
-        boolean result =
-                paymentService.processCashPayment(
-                        mockOrder, 100.0);
+		boolean result = paymentService.processCashPayment(mockOrder, 100.0);
 
-        assertFalse(result);
+		assertFalse(result);
 
-        verify(mockOrder, never())
-                .markAsPaid(anyString());
-    }
+		verify(mockOrder, never()).markAsPaid(anyString());
+	}
 
-    @Test
-    void testNullOrderWithMockito() {
+	@Test
+	void testNullOrderWithMockito() {
 
-        boolean result =
-                paymentService.processCashPayment(
-                        null, 100.0);
+		boolean result = paymentService.processCashPayment(null, 100.0);
 
-        assertFalse(result);
-    }
+		assertFalse(result);
+	}
 }

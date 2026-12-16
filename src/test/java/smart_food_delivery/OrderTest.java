@@ -13,261 +13,210 @@ import smart_food_delivery.domain.*;
 
 class OrderTest {
 
-    private Restaurant restaurant;
-    private MenuItem pizza;
-    private OrderItem item;
-    private Order order;
-
-    @BeforeEach
-    void setup() {
-
-        restaurant = new Restaurant(
-            "Pizza House", true, 20, "City"
-        );
-
-        pizza = new MenuItem("Pizza", 50, true);
-        restaurant.addMenuItem(pizza);
-
-        item = new OrderItem(pizza, 2);
-
-        order = new Order(
-            1,
-            restaurant,
-            Arrays.asList(item),
-            "Main Street",
-            "City"
-        );
-    }
-
-    @Test
-    void testValidOrderCreation() {
-
-        assertEquals(1, order.getId());
-        assertEquals(restaurant, order.getRestaurant());
-        assertEquals("Main Street", order.getDeliveryAddress());
-        assertEquals("City", order.getDeliveryZone());
-        assertEquals(OrderStatus.PENDING, order.getStatus());
-        assertEquals(PaymentStatus.UNPAID, order.getPaymentStatus());
-        assertNull(order.getPaymentMethod());
-        assertNull(order.getAssignedDriver());
-        assertEquals(100.0, order.getTotal(), 0.001);
-        assertEquals(100.0, order.getFinalBill(), 0.001);
-        assertEquals(0.0, order.getDeliveryDistance(), 0.001);
-        assertEquals(0.0, order.getDeliveryFee(), 0.001);
-    }
-
-    @Test
-    void testNullRestaurantRejected() {
-
-        assertThrows(IllegalArgumentException.class, () ->
-            new Order(
-                1, null, Arrays.asList(item),
-                "Main Street", "City"
-            )
-        );
-    }
-
-    @Test
-    void testNullItemsRejected() {
-
-        assertThrows(IllegalArgumentException.class, () ->
-            new Order(
-                1, restaurant, null,
-                "Main Street", "City"
-            )
-        );
-    }
-
-    @Test
-    void testEmptyItemsRejected() {
-
-        assertThrows(IllegalArgumentException.class, () ->
-            new Order(
-                1, restaurant, Collections.emptyList(),
-                "Main Street", "City"
-            )
-        );
-    }
-
-    @Test
-    void testSetValidStatus() {
-
-        order.setStatus(OrderStatus.CONFIRMED);
-
-        assertEquals(OrderStatus.CONFIRMED, order.getStatus());
-    }
-
-    @Test
-    void testNullStatusRejected() {
-
-        assertThrows(IllegalArgumentException.class, () ->
-            order.setStatus(null)
-        );
-    }
-
-    @Test
-    void testValidDeliveryDistance() {
-
-        order.setDeliveryDistance(5.0);
-
-        assertEquals(5.0, order.getDeliveryDistance(), 0.001);
-    }
-
-    @Test
-    void testNegativeDeliveryDistanceRejected() {
+	private Restaurant restaurant;
+	private MenuItem pizza;
+	private OrderItem item;
+	private Order order;
 
-        assertThrows(IllegalArgumentException.class, () ->
-            order.setDeliveryDistance(-1.0)
-        );
-    }
+	@BeforeEach
+	void setup() {
 
-    @Test
-    void testNaNDeliveryDistanceRejected() {
+		restaurant = new Restaurant("Pizza House", true, 20, "City");
 
-        assertThrows(IllegalArgumentException.class, () ->
-            order.setDeliveryDistance(Double.NaN)
-        );
-    }
+		pizza = new MenuItem("Pizza", 50, true);
+		restaurant.addMenuItem(pizza);
 
-    @Test
-    void testInfiniteDeliveryDistanceRejected() {
+		item = new OrderItem(pizza, 2);
 
-        assertThrows(IllegalArgumentException.class, () ->
-            order.setDeliveryDistance(Double.POSITIVE_INFINITY)
-        );
-    }
+		order = new Order(1, restaurant, Arrays.asList(item), "Main Street", "City");
+	}
 
-    @Test
-    void testValidDeliveryFee() {
+	@Test
+	void testValidOrderCreation() {
 
-        order.setDeliveryFee(10.0);
+		assertEquals(1, order.getId());
+		assertEquals(restaurant, order.getRestaurant());
+		assertEquals("Main Street", order.getDeliveryAddress());
+		assertEquals("City", order.getDeliveryZone());
+		assertEquals(OrderStatus.PENDING, order.getStatus());
+		assertEquals(PaymentStatus.UNPAID, order.getPaymentStatus());
+		assertNull(order.getPaymentMethod());
+		assertNull(order.getAssignedDriver());
+		assertEquals(100.0, order.getTotal(), 0.001);
+		assertEquals(100.0, order.getFinalBill(), 0.001);
+		assertEquals(0.0, order.getDeliveryDistance(), 0.001);
+		assertEquals(0.0, order.getDeliveryFee(), 0.001);
+	}
 
-        assertEquals(10.0, order.getDeliveryFee(), 0.001);
-    }
+	@Test
+	void testNullRestaurantRejected() {
 
-    @Test
-    void testNegativeDeliveryFeeRejected() {
+		assertThrows(IllegalArgumentException.class,
+				() -> new Order(1, null, Arrays.asList(item), "Main Street", "City"));
+	}
 
-        assertThrows(IllegalArgumentException.class, () ->
-            order.setDeliveryFee(-5.0)
-        );
-    }
+	@Test
+	void testNullItemsRejected() {
 
-    @Test
-    void testNaNDeliveryFeeRejected() {
+		assertThrows(IllegalArgumentException.class, () -> new Order(1, restaurant, null, "Main Street", "City"));
+	}
 
-        assertThrows(IllegalArgumentException.class, () ->
-            order.setDeliveryFee(Double.NaN)
-        );
-    }
+	@Test
+	void testEmptyItemsRejected() {
 
-    @Test
-    void testInfiniteDeliveryFeeRejected() {
+		assertThrows(IllegalArgumentException.class,
+				() -> new Order(1, restaurant, Collections.emptyList(), "Main Street", "City"));
+	}
 
-        assertThrows(IllegalArgumentException.class, () ->
-            order.setDeliveryFee(Double.POSITIVE_INFINITY)
-        );
-    }
+	@Test
+	void testSetValidStatus() {
 
-    @Test
-    void testValidFinalBill() {
+		order.setStatus(OrderStatus.CONFIRMED);
 
-        order.setFinalBill(150.0);
+		assertEquals(OrderStatus.CONFIRMED, order.getStatus());
+	}
 
-        assertEquals(150.0, order.getFinalBill(), 0.001);
-    }
+	@Test
+	void testNullStatusRejected() {
 
-    @Test
-    void testNegativeFinalBillRejected() {
+		assertThrows(IllegalArgumentException.class, () -> order.setStatus(null));
+	}
 
-        assertThrows(IllegalArgumentException.class, () ->
-            order.setFinalBill(-10.0)
-        );
-    }
+	@Test
+	void testValidDeliveryDistance() {
 
-    @Test
-    void testNaNFinalBillRejected() {
+		order.setDeliveryDistance(5.0);
 
-        assertThrows(IllegalArgumentException.class, () ->
-            order.setFinalBill(Double.NaN)
-        );
-    }
+		assertEquals(5.0, order.getDeliveryDistance(), 0.001);
+	}
 
-    @Test
-    void testInfiniteFinalBillRejected() {
+	@Test
+	void testNegativeDeliveryDistanceRejected() {
 
-        assertThrows(IllegalArgumentException.class, () ->
-            order.setFinalBill(Double.POSITIVE_INFINITY)
-        );
-    }
+		assertThrows(IllegalArgumentException.class, () -> order.setDeliveryDistance(-1.0));
+	}
 
-    @Test
-    void testValidPayment() {
+	@Test
+	void testNaNDeliveryDistanceRejected() {
 
-        order.markAsPaid("CASH");
+		assertThrows(IllegalArgumentException.class, () -> order.setDeliveryDistance(Double.NaN));
+	}
 
-        assertEquals(PaymentStatus.PAID, order.getPaymentStatus());
-        assertEquals("CASH", order.getPaymentMethod());
-    }
+	@Test
+	void testInfiniteDeliveryDistanceRejected() {
 
-    @Test
-    void testNullPaymentMethodRejected() {
+		assertThrows(IllegalArgumentException.class, () -> order.setDeliveryDistance(Double.POSITIVE_INFINITY));
+	}
 
-        assertThrows(IllegalArgumentException.class, () ->
-            order.markAsPaid(null)
-        );
-    }
+	@Test
+	void testValidDeliveryFee() {
 
-    @Test
-    void testEmptyPaymentMethodRejected() {
+		order.setDeliveryFee(10.0);
 
-        assertThrows(IllegalArgumentException.class, () ->
-            order.markAsPaid("")
-        );
-    }
+		assertEquals(10.0, order.getDeliveryFee(), 0.001);
+	}
 
-    @Test
-    void testBlankPaymentMethodRejected() {
+	@Test
+	void testNegativeDeliveryFeeRejected() {
 
-        assertThrows(IllegalArgumentException.class, () ->
-            order.markAsPaid("   ")
-        );
-    }
+		assertThrows(IllegalArgumentException.class, () -> order.setDeliveryFee(-5.0));
+	}
 
-    @Test
-    void testItemsListIsCopied() {
+	@Test
+	void testNaNDeliveryFeeRejected() {
 
-        assertEquals(1, order.getItems().size());
+		assertThrows(IllegalArgumentException.class, () -> order.setDeliveryFee(Double.NaN));
+	}
 
-        order.getItems().clear();
+	@Test
+	void testInfiniteDeliveryFeeRejected() {
 
-        assertEquals(1, order.getItems().size());
-    }
-    @Test
-    void testDeliveredOrderCannotBeModified() {
+		assertThrows(IllegalArgumentException.class, () -> order.setDeliveryFee(Double.POSITIVE_INFINITY));
+	}
 
-        Driver driver = new Driver("Ali", true, 3, 10);
-        order.setAssignedDriver(driver);
+	@Test
+	void testValidFinalBill() {
 
-        order.setStatus(OrderStatus.CONFIRMED);
-        order.setStatus(OrderStatus.PREPARING);
-        order.setStatus(OrderStatus.READY);
-        order.setStatus(OrderStatus.OUT_FOR_DELIVERY);
-        order.setStatus(OrderStatus.DELIVERED);
+		order.setFinalBill(150.0);
 
-        assertThrows(IllegalStateException.class, () ->
-            order.setAssignedDriver(driver));
+		assertEquals(150.0, order.getFinalBill(), 0.001);
+	}
 
-        assertThrows(IllegalStateException.class, () ->
-            order.setDeliveryDistance(5.0));
+	@Test
+	void testNegativeFinalBillRejected() {
 
-        assertThrows(IllegalStateException.class, () ->
-            order.setDeliveryFee(10.0));
+		assertThrows(IllegalArgumentException.class, () -> order.setFinalBill(-10.0));
+	}
 
-        assertThrows(IllegalStateException.class, () ->
-            order.setFinalBill(120.0));
+	@Test
+	void testNaNFinalBillRejected() {
 
-        assertThrows(IllegalStateException.class, () ->
-            order.setCustomerEmail("test@example.com"));
-    }
+		assertThrows(IllegalArgumentException.class, () -> order.setFinalBill(Double.NaN));
+	}
+
+	@Test
+	void testInfiniteFinalBillRejected() {
+
+		assertThrows(IllegalArgumentException.class, () -> order.setFinalBill(Double.POSITIVE_INFINITY));
+	}
+
+	@Test
+	void testValidPayment() {
+
+		order.markAsPaid("CASH");
+
+		assertEquals(PaymentStatus.PAID, order.getPaymentStatus());
+		assertEquals("CASH", order.getPaymentMethod());
+	}
+
+	@Test
+	void testNullPaymentMethodRejected() {
+
+		assertThrows(IllegalArgumentException.class, () -> order.markAsPaid(null));
+	}
+
+	@Test
+	void testEmptyPaymentMethodRejected() {
+
+		assertThrows(IllegalArgumentException.class, () -> order.markAsPaid(""));
+	}
+
+	@Test
+	void testBlankPaymentMethodRejected() {
+
+		assertThrows(IllegalArgumentException.class, () -> order.markAsPaid("   "));
+	}
+
+	@Test
+	void testItemsListIsCopied() {
+
+		assertEquals(1, order.getItems().size());
+
+		order.getItems().clear();
+
+		assertEquals(1, order.getItems().size());
+	}
+
+	@Test
+	void testDeliveredOrderCannotBeModified() {
+
+		Driver driver = new Driver("Ali", true, 3, 10);
+		order.setAssignedDriver(driver);
+
+		order.setStatus(OrderStatus.CONFIRMED);
+		order.setStatus(OrderStatus.PREPARING);
+		order.setStatus(OrderStatus.READY);
+		order.setStatus(OrderStatus.OUT_FOR_DELIVERY);
+		order.setStatus(OrderStatus.DELIVERED);
+
+		assertThrows(IllegalStateException.class, () -> order.setAssignedDriver(driver));
+
+		assertThrows(IllegalStateException.class, () -> order.setDeliveryDistance(5.0));
+
+		assertThrows(IllegalStateException.class, () -> order.setDeliveryFee(10.0));
+
+		assertThrows(IllegalStateException.class, () -> order.setFinalBill(120.0));
+
+		assertThrows(IllegalStateException.class, () -> order.setCustomerEmail("test@example.com"));
+	}
 }

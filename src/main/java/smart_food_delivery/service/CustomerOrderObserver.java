@@ -6,22 +6,19 @@ package smart_food_delivery.service;
  */
 public class CustomerOrderObserver implements OrderObserver {
 
-    private final NotificationService customerNotificationService;
+	private final NotificationService customerNotificationService;
 
-    public CustomerOrderObserver(
-            NotificationService customerNotificationService) {
+	public CustomerOrderObserver(NotificationService customerNotificationService) {
 
-        if (customerNotificationService == null) {
-            throw new IllegalArgumentException(
-                    "Customer notification service cannot be null");
-        }
+		if (customerNotificationService == null) {
+			throw new IllegalArgumentException("Customer notification service cannot be null");
+		}
 
-        this.customerNotificationService = customerNotificationService;
-    }
+		this.customerNotificationService = customerNotificationService;
+	}
 
-    @Override
-    public void update(String message) {
-        customerNotificationService.sendNotification(
-                "Customer notification: " + message);
-    }
+	@Override
+	public void update(String message) {
+		customerNotificationService.sendNotification("Customer notification: " + message);
+	}
 }
