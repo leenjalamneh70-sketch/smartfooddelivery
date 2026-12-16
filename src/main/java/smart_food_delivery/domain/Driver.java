@@ -100,7 +100,5 @@ public class Driver {
     }
 }
 
-		return available && Double.isFinite(distanceKm) && distanceKm >= 0 && orderSize > 0;
-	}
-}
+		
 
