@@ -1,48 +1,106 @@
-
 package smart_food_delivery;
-
+import smart_food_delivery.presentation.RestaurantMenuUI;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
-import java.util.Arrays;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import smart_food_delivery.domain.*;
+import smart_food_delivery.domain.MenuItem;
+import smart_food_delivery.domain.Restaurant;
 import smart_food_delivery.service.RestaurantService;
 
-class RestaurantServiceTest {
+class RestaurantMenuUITest {
 
-    @Test
-    void testOnlyOpenRestaurantsDisplayed() {
+    private RestaurantService restaurantService;
+    private ByteArrayOutputStream output;
+    private RestaurantMenuUI ui;
 
-        Restaurant open = new Restaurant("Pizza House", true, 20, "City");
-        Restaurant closed = new Restaurant("Burger House", false, 15, "City");
+    @BeforeEach
+    void setUp() {
+        restaurantService = mock(RestaurantService.class);
+        output = new ByteArrayOutputStream();
 
-        RestaurantService service = new RestaurantService();
-
-        assertEquals(1, service.getOpenRestaurants(
-            Arrays.asList(open, closed)).size());
-
-        assertEquals(open, service.getOpenRestaurants(
-            Arrays.asList(open, closed)).get(0));
+        ui = new RestaurantMenuUI(
+                restaurantService,
+                new PrintStream(output));
     }
 
     @Test
-    void testOnlyAvailableMenuItemsDisplayed() {
+    void testShowRestaurantsWhenEmpty() {
 
-        Restaurant restaurant =
-            new Restaurant("Pizza House", true, 20, "City");
+        when(restaurantService.getOpenRestaurants(anyList()))
+                .thenReturn(List.of());
 
-        restaurant.addMenuItem(new MenuItem("Pizza", 30, true));
-        restaurant.addMenuItem(new MenuItem("Burger", 20, false));
+        ui.showRestaurants(List.of());
 
-        RestaurantService service = new RestaurantService();
+        String result = output.toString();
 
-        assertEquals(1, service.getAvailableMenu(restaurant).size());
+        assertTrue(result.contains("Available restaurants:"));
+        assertTrue(result.contains("(none)"));
+    }
 
-        assertEquals("Pizza",
-            service.getAvailableMenu(restaurant).get(0).getName());
+    @Test
+    void testShowAvailableRestaurants() {
 
-        assertEquals(30,
-            service.getAvailableMenu(restaurant).get(0).getPrice());
+        Restaurant restaurant = mock(Restaurant.class);
+
+        when(restaurant.getName())
+                .thenReturn("Pizza House");
+
+        List<Restaurant> restaurants = List.of(restaurant);
+
+        when(restaurantService.getOpenRestaurants(restaurants))
+                .thenReturn(restaurants);
+
+        ui.showRestaurants(restaurants);
+
+        String result = output.toString();
+
+        assertTrue(result.contains("Available restaurants:"));
+        assertTrue(result.contains("Pizza House"));
+        assertTrue(result.contains("minimum order"));
+        assertTrue(result.contains("zone"));
+        assertFalse(result.contains("(none)"));
+    }
+
+    @Test
+    void testShowMenuWhenEmpty() {
+
+        Restaurant restaurant = mock(Restaurant.class);
+
+        when(restaurantService.getAvailableMenu(restaurant))
+                .thenReturn(List.of());
+
+        ui.showMenu(restaurant);
+
+        String result = output.toString();
+
+        assertTrue(result.contains("Menu:"));
+        assertTrue(result.contains("(no available items)"));
+    }
+
+    @Test
+    void testShowAvailableMenuItems() {
+
+        Restaurant restaurant = mock(Restaurant.class);
+        MenuItem item = mock(MenuItem.class);
+
+        when(item.getName()).thenReturn("Pizza");
+
+        when(restaurantService.getAvailableMenu(restaurant))
+                .thenReturn(List.of(item));
+
+        ui.showMenu(restaurant);
+
+        String result = output.toString();
+
+        assertTrue(result.contains("Menu:"));
+        assertTrue(result.contains("Pizza:"));
+        assertFalse(result.contains("(no available items)"));
     }
 }
