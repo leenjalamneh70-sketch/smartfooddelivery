@@ -14,313 +14,222 @@ import smart_food_delivery.service.*;
 
 class PricingServiceTest {
 
-    private Order order;
-    private PricingService service;
-    private Restaurant restaurant;
-    private MenuItem pizza;
-    private OrderService orderService;
-
-    @BeforeEach
-    void setup() {
+	private Order order;
+	private PricingService service;
+	private Restaurant restaurant;
+	private MenuItem pizza;
+	private OrderService orderService;
 
-        restaurant =
-            new Restaurant("Pizza House", true, 20, "City");
+	@BeforeEach
+	void setup() {
 
-        pizza = new MenuItem("Pizza", 50, true);
-        restaurant.addMenuItem(pizza);
-
-        orderService = new OrderService();
+		restaurant = new Restaurant("Pizza House", true, 20, "City");
 
-        order = orderService.placeOrder(
-            restaurant,
-            Arrays.asList(new OrderItem(pizza, 2)),
-            "Main Street",
-            "City"
-        );
+		pizza = new MenuItem("Pizza", 50, true);
+		restaurant.addMenuItem(pizza);
 
-        service = new PricingService();
-    }
-
-    private ExpressOrder createExpressOrder(double expressFee) {
+		orderService = new OrderService();
 
-        return orderService.placeExpressOrder(
-            restaurant,
-            Arrays.asList(new OrderItem(pizza, 2)),
-            "Main Street",
-            "City",
-            expressFee
-        );
-    }
-
-    @Test
-    void testNormalPricing() {
+		order = orderService.placeOrder(restaurant, Arrays.asList(new OrderItem(pizza, 2)), "Main Street", "City");
 
-        double result = service.calculateFinalBill(
-            order, new NormalPricing(), 5
-        );
+		service = new PricingService();
+	}
 
-        assertEquals(110, result, 0.001);
-        assertEquals(10, order.getDeliveryFee(), 0.001);
-        assertEquals(110, order.getFinalBill(), 0.001);
-    }
-
-    @Test
-    void testPeakHourPricing() {
+	private ExpressOrder createExpressOrder(double expressFee) {
 
-        double result = service.calculateFinalBill(
-            order, new PeakHourPricing(), 5
-        );
+		return orderService.placeExpressOrder(restaurant, Arrays.asList(new OrderItem(pizza, 2)), "Main Street", "City",
+				expressFee);
+	}
 
-        assertEquals(130, result, 0.001);
-    }
+	@Test
+	void testNormalPricing() {
 
-    @Test
-    void testExpressPricing() {
-
-        assertThrows(IllegalArgumentException.class, () ->
-            service.calculateFinalBill(
-                order, new ExpressPricing(), 5
-            )
-        );
-    }
-
-    @Test
-    void testPromotionalPricing() {
+		double result = service.calculateFinalBill(order, new NormalPricing(), 5);
 
-        double result = service.calculateFinalBill(
-            order, new PromotionalPricing(), 5
-        );
+		assertEquals(110, result, 0.001);
+		assertEquals(10, order.getDeliveryFee(), 0.001);
+		assertEquals(110, order.getFinalBill(), 0.001);
+	}
 
-        assertEquals(100, result, 0.001);
-    }
-
-    @Test
-    void testInvalidDistance() {
-
-        assertThrows(IllegalArgumentException.class, () ->
-            service.calculateFinalBill(
-                order, new NormalPricing(), -5
-            )
-        );
-    }
-
-    @Test
-    void testDeliveredOrderCannotBeRepriced() {
+	@Test
+	void testPeakHourPricing() {
 
-    	OrderTestHelper.advanceTo(order, OrderStatus.DELIVERED);
-
-        assertThrows(IllegalStateException.class, () ->
-            service.calculateFinalBill(
-                order, new NormalPricing(), 5
-            )
-        );
-    }
+		double result = service.calculateFinalBill(order, new PeakHourPricing(), 5);
 
-    @Test
-    void testValidExpressPricing() {
+		assertEquals(130, result, 0.001);
+	}
 
-        ExpressOrder expressOrder = createExpressOrder(10.0);
+	@Test
+	void testExpressPricing() {
 
-        double result = service.calculateFinalBill(
-            expressOrder, new ExpressPricing(), 5
-        );
+		assertThrows(IllegalArgumentException.class, () -> service.calculateFinalBill(order, new ExpressPricing(), 5));
+	}
 
-        assertEquals(120.0, result, 0.001);
-        assertEquals(120.0, expressOrder.getFinalBill(), 0.001);
-        assertEquals(10.0, expressOrder.getDeliveryFee(), 0.001);
-    }
+	@Test
+	void testPromotionalPricing() {
 
-    // Additional validation tests
+		double result = service.calculateFinalBill(order, new PromotionalPricing(), 5);
 
-    @Test
-    void testNullOrderRejected() {
+		assertEquals(100, result, 0.001);
+	}
 
-        assertThrows(IllegalArgumentException.class, () ->
-            service.calculateFinalBill(
-                null, new NormalPricing(), 5
-            )
-        );
-    }
+	@Test
+	void testInvalidDistance() {
 
-    @Test
-    void testNullStrategyRejected() {
+		assertThrows(IllegalArgumentException.class, () -> service.calculateFinalBill(order, new NormalPricing(), -5));
+	}
 
-        assertThrows(IllegalArgumentException.class, () ->
-            service.calculateFinalBill(order, null, 5)
-        );
-    }
+	@Test
+	void testDeliveredOrderCannotBeRepriced() {
 
-    @Test
-    void testCancelledOrderCannotBeRepriced() {
+		OrderTestHelper.advanceTo(order, OrderStatus.DELIVERED);
 
-        order.setStatus(OrderStatus.CANCELLED);
+		assertThrows(IllegalStateException.class, () -> service.calculateFinalBill(order, new NormalPricing(), 5));
+	}
 
-        assertThrows(IllegalStateException.class, () ->
-            service.calculateFinalBill(
-                order, new NormalPricing(), 5
-            )
-        );
-    }
+	@Test
+	void testValidExpressPricing() {
 
-    @Test
-    void testPaidOrderCannotBeRepriced() {
+		ExpressOrder expressOrder = createExpressOrder(10.0);
 
-        order.markAsPaid("CASH");
+		double result = service.calculateFinalBill(expressOrder, new ExpressPricing(), 5);
 
-        assertEquals(
-            PaymentStatus.PAID,
-            order.getPaymentStatus()
-        );
+		assertEquals(120.0, result, 0.001);
+		assertEquals(120.0, expressOrder.getFinalBill(), 0.001);
+		assertEquals(10.0, expressOrder.getDeliveryFee(), 0.001);
+	}
 
-        assertThrows(IllegalStateException.class, () ->
-            service.calculateFinalBill(
-                order, new NormalPricing(), 5
-            )
-        );
-    }
+	// Additional validation tests
 
-    @Test
-    void testNegativeCalculatedPriceRejected() {
+	@Test
+	void testNullOrderRejected() {
 
-        PricingStrategy negativeStrategy =
-            mock(PricingStrategy.class);
+		assertThrows(IllegalArgumentException.class, () -> service.calculateFinalBill(null, new NormalPricing(), 5));
+	}
 
-        when(negativeStrategy.calculatePrice(anyDouble()))
-            .thenReturn(-1.0);
+	@Test
+	void testNullStrategyRejected() {
 
-        assertThrows(IllegalArgumentException.class, () ->
-            service.calculateFinalBill(
-                order, negativeStrategy, 5
-            )
-        );
-    }
+		assertThrows(IllegalArgumentException.class, () -> service.calculateFinalBill(order, null, 5));
+	}
 
-    @Test
-    void testNaNCalculatedPriceRejected() {
+	@Test
+	void testCancelledOrderCannotBeRepriced() {
 
-        PricingStrategy invalidStrategy =
-            mock(PricingStrategy.class);
+		order.setStatus(OrderStatus.CANCELLED);
 
-        when(invalidStrategy.calculatePrice(anyDouble()))
-            .thenReturn(Double.NaN);
+		assertThrows(IllegalStateException.class, () -> service.calculateFinalBill(order, new NormalPricing(), 5));
+	}
 
-        assertThrows(IllegalArgumentException.class, () ->
-            service.calculateFinalBill(
-                order, invalidStrategy, 5
-            )
-        );
-    }
+	@Test
+	void testPaidOrderCannotBeRepriced() {
 
-    @Test
-    void testInfiniteCalculatedPriceRejected() {
+		order.markAsPaid("CASH");
 
-        PricingStrategy invalidStrategy =
-            mock(PricingStrategy.class);
+		assertEquals(PaymentStatus.PAID, order.getPaymentStatus());
 
-        when(invalidStrategy.calculatePrice(anyDouble()))
-            .thenReturn(Double.POSITIVE_INFINITY);
+		assertThrows(IllegalStateException.class, () -> service.calculateFinalBill(order, new NormalPricing(), 5));
+	}
 
-        assertThrows(IllegalArgumentException.class, () ->
-            service.calculateFinalBill(
-                order, invalidStrategy, 5
-            )
-        );
-    }
+	@Test
+	void testNegativeCalculatedPriceRejected() {
 
-    @Test
-    void testExpressOrderWithNormalPricing() {
+		PricingStrategy negativeStrategy = mock(PricingStrategy.class);
 
-        ExpressOrder expressOrder = createExpressOrder(15.0);
+		when(negativeStrategy.calculatePrice(anyDouble())).thenReturn(-1.0);
 
-        double result = service.calculateFinalBill(
-            expressOrder, new NormalPricing(), 5
-        );
+		assertThrows(IllegalArgumentException.class, () -> service.calculateFinalBill(order, negativeStrategy, 5));
+	}
 
-        assertEquals(125.0, result, 0.001);
-        assertEquals(25.0, expressOrder.getDeliveryFee(), 0.001);
-        assertEquals(125.0, expressOrder.getFinalBill(), 0.001);
-    }
+	@Test
+	void testNaNCalculatedPriceRejected() {
 
-    @Test
-    void testExpressPricingFeeMismatchRejected() {
+		PricingStrategy invalidStrategy = mock(PricingStrategy.class);
 
-        ExpressOrder expressOrder = createExpressOrder(15.0);
+		when(invalidStrategy.calculatePrice(anyDouble())).thenReturn(Double.NaN);
 
-        assertThrows(IllegalArgumentException.class, () ->
-            service.calculateFinalBill(
-                expressOrder, new ExpressPricing(), 5
-            )
-        );
-    }
+		assertThrows(IllegalArgumentException.class, () -> service.calculateFinalBill(order, invalidStrategy, 5));
+	}
 
-    @Test
-    void testInfiniteFinalPriceRejected() {
+	@Test
+	void testInfiniteCalculatedPriceRejected() {
 
-        PricingStrategy largeStrategy =
-            mock(PricingStrategy.class);
+		PricingStrategy invalidStrategy = mock(PricingStrategy.class);
 
-        when(largeStrategy.calculatePrice(anyDouble()))
-            .thenReturn(Double.MAX_VALUE);
+		when(invalidStrategy.calculatePrice(anyDouble())).thenReturn(Double.POSITIVE_INFINITY);
 
-        ExpressOrder expressOrder =
-            createExpressOrder(Double.MAX_VALUE);
+		assertThrows(IllegalArgumentException.class, () -> service.calculateFinalBill(order, invalidStrategy, 5));
+	}
 
-        assertThrows(IllegalArgumentException.class, () ->
-            service.calculateFinalBill(
-                expressOrder, largeStrategy, 5
-            )
-        );
-    }
+	@Test
+	void testExpressOrderWithNormalPricing() {
 
-@Test
-void testCustomDiscountStrategy() {
+		ExpressOrder expressOrder = createExpressOrder(15.0);
 
-    PromotionalPricing promotion =
-            new PromotionalPricing(
-                    new PercentageDiscountStrategy(0.20));
+		double result = service.calculateFinalBill(expressOrder, new NormalPricing(), 5);
 
-    assertEquals(80.0,
-            promotion.calculatePrice(100.0), 0.001);
+		assertEquals(125.0, result, 0.001);
+		assertEquals(25.0, expressOrder.getDeliveryFee(), 0.001);
+		assertEquals(125.0, expressOrder.getFinalBill(), 0.001);
+	}
 
-    assertEquals(90.0,
-            service.calculateFinalBill(
-                    order, promotion, 5), 0.001);
-}
+	@Test
+	void testExpressPricingFeeMismatchRejected() {
 
-@Test
-void testPromotionalPricingDelegatesToDiscountStrategy() {
+		ExpressOrder expressOrder = createExpressOrder(15.0);
 
-    DiscountStrategy discount = mock(DiscountStrategy.class);
+		assertThrows(IllegalArgumentException.class,
+				() -> service.calculateFinalBill(expressOrder, new ExpressPricing(), 5));
+	}
 
-    when(discount.applyDiscount(100.0)).thenReturn(85.0);
+	@Test
+	void testInfiniteFinalPriceRejected() {
 
-    PromotionalPricing promotion =
-            new PromotionalPricing(discount);
+		PricingStrategy largeStrategy = mock(PricingStrategy.class);
 
-    assertEquals(85.0,
-            promotion.calculatePrice(100.0), 0.001);
+		when(largeStrategy.calculatePrice(anyDouble())).thenReturn(Double.MAX_VALUE);
 
-    verify(discount).applyDiscount(100.0);
-}
+		ExpressOrder expressOrder = createExpressOrder(Double.MAX_VALUE);
 
-@Test
-void testInvalidDiscountRatesAndNullStrategyRejected() {
+		assertThrows(IllegalArgumentException.class, () -> service.calculateFinalBill(expressOrder, largeStrategy, 5));
+	}
 
-    assertThrows(IllegalArgumentException.class,
-            () -> new PercentageDiscountStrategy(-0.1));
+	@Test
+	void testCustomDiscountStrategy() {
 
-    assertThrows(IllegalArgumentException.class,
-            () -> new PercentageDiscountStrategy(1.1));
+		PromotionalPricing promotion = new PromotionalPricing(new PercentageDiscountStrategy(0.20));
 
-    assertThrows(IllegalArgumentException.class,
-            () -> new PercentageDiscountStrategy(Double.NaN));
+		assertEquals(80.0, promotion.calculatePrice(100.0), 0.001);
 
-    assertThrows(IllegalArgumentException.class,
-            () -> new PercentageDiscountStrategy(
-                    Double.POSITIVE_INFINITY));
+		assertEquals(90.0, service.calculateFinalBill(order, promotion, 5), 0.001);
+	}
 
-    assertThrows(IllegalArgumentException.class,
-            () -> new PromotionalPricing(null));
-}
+	@Test
+	void testPromotionalPricingDelegatesToDiscountStrategy() {
+
+		DiscountStrategy discount = mock(DiscountStrategy.class);
+
+		when(discount.applyDiscount(100.0)).thenReturn(85.0);
+
+		PromotionalPricing promotion = new PromotionalPricing(discount);
+
+		assertEquals(85.0, promotion.calculatePrice(100.0), 0.001);
+
+		verify(discount).applyDiscount(100.0);
+	}
+
+	@Test
+	void testInvalidDiscountRatesAndNullStrategyRejected() {
+
+		assertThrows(IllegalArgumentException.class, () -> new PercentageDiscountStrategy(-0.1));
+
+		assertThrows(IllegalArgumentException.class, () -> new PercentageDiscountStrategy(1.1));
+
+		assertThrows(IllegalArgumentException.class, () -> new PercentageDiscountStrategy(Double.NaN));
+
+		assertThrows(IllegalArgumentException.class, () -> new PercentageDiscountStrategy(Double.POSITIVE_INFINITY));
+
+		assertThrows(IllegalArgumentException.class, () -> new PromotionalPricing(null));
+	}
 
 }

@@ -10,60 +10,59 @@ import smart_food_delivery.repository.UserRepository;
 
 class UserRepositoryTest {
 
-    private final UserRepository repository =
-            new UserRepository();
+	private final UserRepository repository = new UserRepository();
 
-    @Test
-    void testFindExistingUser() {
+	@Test
+	void testFindExistingUser() {
 
-        User user = repository.findByUsername("leen");
+		User user = repository.findByUsername("leen");
 
-        assertNotNull(user);
-        assertEquals("leen", user.getUsername());
-        assertEquals("customer", user.getRole());
-    }
+		assertNotNull(user);
+		assertEquals("leen", user.getUsername());
+		assertEquals("customer", user.getRole());
+	}
 
-    @Test
-    void testFindNabila() {
+	@Test
+	void testFindNabila() {
 
-        User user = repository.findByUsername("nabila");
+		User user = repository.findByUsername("nabila");
 
-        assertNotNull(user);
-        assertEquals("nabila", user.getUsername());
-        assertEquals("customer", user.getRole());
-    }
+		assertNotNull(user);
+		assertEquals("nabila", user.getUsername());
+		assertEquals("customer", user.getRole());
+	}
 
-    @Test
-    void testFindAdmin() {
+	@Test
+	void testFindAdmin() {
 
-        User user = repository.findByUsername("admin");
+		User user = repository.findByUsername("admin");
 
-        assertNotNull(user);
-        assertEquals("admin", user.getUsername());
-        assertEquals("manager", user.getRole());
-    }
+		assertNotNull(user);
+		assertEquals("admin", user.getUsername());
+		assertEquals("manager", user.getRole());
+	}
 
-    @Test
-    void testUnknownUser() {
+	@Test
+	void testUnknownUser() {
 
-        User user = repository.findByUsername("unknown");
+		User user = repository.findByUsername("unknown");
 
-        assertNull(user);
-    }
+		assertNull(user);
+	}
 
-    @Test
-    void testNullUsername() {
+	@Test
+	void testNullUsername() {
 
-        User user = repository.findByUsername(null);
+		User user = repository.findByUsername(null);
 
-        assertNull(user);
-    }
+		assertNull(user);
+	}
 
-    @Test
-    void testCaseSensitiveUsername() {
+	@Test
+	void testCaseSensitiveUsername() {
 
-        User user = repository.findByUsername("LEEN");
+		User user = repository.findByUsername("LEEN");
 
-        assertNull(user);
-    }
+		assertNull(user);
+	}
 }

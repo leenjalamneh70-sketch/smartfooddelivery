@@ -13,76 +13,66 @@ import smart_food_delivery.service.*;
 
 class PaymentServiceTest {
 
-    private Order order;
-    private PaymentService paymentService;
+	private Order order;
+	private PaymentService paymentService;
 
-    @BeforeEach
-    void setup() {
+	@BeforeEach
+	void setup() {
 
-        Restaurant restaurant =
-            new Restaurant("Pizza House", true, 20, "City");
+		Restaurant restaurant = new Restaurant("Pizza House", true, 20, "City");
 
-        MenuItem pizza = new MenuItem("Pizza", 50, true);
-        restaurant.addMenuItem(pizza);
+		MenuItem pizza = new MenuItem("Pizza", 50, true);
+		restaurant.addMenuItem(pizza);
 
-        OrderService orderService = new OrderService();
+		OrderService orderService = new OrderService();
 
-        order = orderService.placeOrder(
-            restaurant,
-            Arrays.asList(new OrderItem(pizza, 2)),
-            "Main Street",
-            "City"
-        );
+		order = orderService.placeOrder(restaurant, Arrays.asList(new OrderItem(pizza, 2)), "Main Street", "City");
 
-        PricingService pricingService = new PricingService();
+		PricingService pricingService = new PricingService();
 
-        pricingService.calculateFinalBill(
-            order,
-            new NormalPricing(),
-            5
-        );
+		pricingService.calculateFinalBill(order, new NormalPricing(), 5);
 
-        paymentService = new PaymentService();
-    }
+		paymentService = new PaymentService();
+	}
 
-    @Test
-    void testValidCashPayment() {
+	@Test
+	void testValidCashPayment() {
 
-    	OrderTestHelper.advanceTo(order, OrderStatus.DELIVERED);
+		OrderTestHelper.advanceTo(order, OrderStatus.DELIVERED);
 
-        assertTrue(paymentService.processCashPayment(order, 110));
-        assertEquals(PaymentStatus.PAID, order.getPaymentStatus());
-        assertEquals("Cash", order.getPaymentMethod());
-    }
+		assertTrue(paymentService.processCashPayment(order, 110));
+		assertEquals(PaymentStatus.PAID, order.getPaymentStatus());
+		assertEquals("Cash", order.getPaymentMethod());
+	}
 
-    @Test
-    void testInvalidPaymentAmount() {
+	@Test
+	void testInvalidPaymentAmount() {
 
-    	OrderTestHelper.advanceTo(order, OrderStatus.DELIVERED);
+		OrderTestHelper.advanceTo(order, OrderStatus.DELIVERED);
 
-        assertFalse(paymentService.processCashPayment(order, 50));
-        assertEquals(PaymentStatus.UNPAID, order.getPaymentStatus());
-    }
+		assertFalse(paymentService.processCashPayment(order, 50));
+		assertEquals(PaymentStatus.UNPAID, order.getPaymentStatus());
+	}
 
-    @Test
-    void testPaymentBeforeDeliveryRejected() {
+	@Test
+	void testPaymentBeforeDeliveryRejected() {
 
-        assertFalse(paymentService.processCashPayment(order, 110));
-        assertEquals(PaymentStatus.UNPAID, order.getPaymentStatus());
-    }
+		assertFalse(paymentService.processCashPayment(order, 110));
+		assertEquals(PaymentStatus.UNPAID, order.getPaymentStatus());
+	}
 
-    @Test
-    void testDuplicatePaymentRejected() {
+	@Test
+	void testDuplicatePaymentRejected() {
 
-    	OrderTestHelper.advanceTo(order, OrderStatus.DELIVERED);
+		OrderTestHelper.advanceTo(order, OrderStatus.DELIVERED);
 
-        assertTrue(paymentService.processCashPayment(order, 110));
-        assertFalse(paymentService.processCashPayment(order, 110));
-    }
+		assertTrue(paymentService.processCashPayment(order, 110));
+		assertFalse(paymentService.processCashPayment(order, 110));
+	}
 
-    @Test
-    void testNullOrderRejected() {
+	@Test
+	void testNullOrderRejected() {
 
-        assertFalse(paymentService.processCashPayment(null, 110));
-    }
+		assertFalse(paymentService.processCashPayment(null, 110));
+	}
 }

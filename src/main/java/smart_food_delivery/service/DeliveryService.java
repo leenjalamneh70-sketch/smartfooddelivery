@@ -355,12 +355,7 @@ public class DeliveryService {
 			throw new IllegalArgumentException("Order and customer observer cannot be null");
 		}
 
-		List<OrderObserver> subscribers = customerObservers.get(order);
-
-		if (subscribers == null) {
-			subscribers = new ArrayList<>();
-			customerObservers.put(order, subscribers);
-		}
+		List<OrderObserver> subscribers = customerObservers.computeIfAbsent(order, key -> new ArrayList<>());
 
 		if (!subscribers.contains(observer)) {
 			subscribers.add(observer);
