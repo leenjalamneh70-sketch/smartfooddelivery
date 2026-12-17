@@ -359,7 +359,7 @@ public class DeliveryService {
 		List<OrderObserver> subscribers =
 		        customerObservers.computeIfAbsent(order, key -> new ArrayList<>());
 
-		List<OrderObserver> subscribers = customerObservers.computeIfAbsent(order, key -> new ArrayList<>());
+		
 
 
 		if (!subscribers.contains(observer)) {
