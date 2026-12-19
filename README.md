@@ -1,5 +1,9 @@
 # Smart Food Delivery Management System
 
+## Desktop GUI
+
+Run `smart_food_delivery.presentation.DesktopApp` as a Java Application in Eclipse to use the Swing customer and manager screens. See [DESKTOP_SETUP.md](DESKTOP_SETUP.md) for the complete demo and setup. The original console entry point remains available and the existing service and domain layers are retained.
+
 ## 1. Project Overview
 
 The Smart Food Delivery Management System is a Java-based application designed to manage food ordering, delivery operations, pricing, and payments.
