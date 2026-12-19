@@ -1,5 +1,9 @@
 # Smart Food Delivery Management System
 
+## Desktop GUI
+
+Run `smart_food_delivery.presentation.DesktopApp` as a Java Application in Eclipse to use the Swing customer and manager screens. See [DESKTOP_SETUP.md](DESKTOP_SETUP.md) for the complete demo and setup. The original console entry point remains available and the existing service and domain layers are retained.
+
 ## 1. Project Overview
 
 The Smart Food Delivery Management System is a Java-based application designed to manage food ordering, delivery operations, pricing, and payments.
@@ -139,7 +143,7 @@ smart_food_delivery/
 
 ### Requirements
 
-- Java JDK 8 or later
+- Java JDK 21 (recommended)
 - Eclipse IDE or another Java IDE
 - Maven support
 
@@ -188,24 +192,24 @@ mvn clean verify
 
 Tests can also be executed in Eclipse using **Run As → JUnit Test**.
 
-## 9. Code Coverage
+## 9. Code Coverage and Static Analysis
 
-JaCoCo is integrated with Maven to measure automated test coverage.
+JaCoCo is integrated with Maven to measure automated test coverage. SonarCloud is used to evaluate code quality, maintainability, duplication, and test coverage.
 
-The previously generated coverage report showed approximately:
+During Phase 2, five code smells were addressed through refactoring, and additional unit tests were implemented to improve code coverage.
 
-- **Instruction Coverage:** 96%
-- **Branch Coverage:** 89%
+The final project achieved:
 
-These figures reflect a previous successful test run and should be checked again after future modifications.
+- Code coverage above 80%.
+- Code duplication of 0.0%.
+- SonarCloud Quality Gate: Passed.
+- Successful GitHub Actions build and test execution.
 
-To generate an updated coverage report:
+To generate an updated coverage report, execute:
 
-```bash
-mvn clean verify
-```
+`mvn clean verify`
 
-The report can be viewed at:
+The JaCoCo report is available at:
 
 `target/site/jacoco/index.html`
 
@@ -225,6 +229,12 @@ It provides a visual representation of the application's object-oriented structu
 
 ## 12. Project Status
 
-The project currently includes its core domain model, business services, design patterns, unit tests, integration tests, and Javadoc documentation.
+The final phase of the Smart Food Delivery Management System has been completed.
 
-Final verification and submission preparation should be completed before delivery.
+The project includes its core domain model, business services, design patterns, automated tests, UML class diagram, and generated Javadoc documentation.
+
+The selected code smells have been addressed through refactoring, and additional tests have been implemented to improve code coverage.
+
+The project has successfully passed Maven verification, GitHub Actions checks, and the SonarCloud Quality Gate.
+
+The final version is available on the master branch of the GitHub repository.

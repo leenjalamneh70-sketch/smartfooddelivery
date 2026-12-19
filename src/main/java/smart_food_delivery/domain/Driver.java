@@ -92,6 +92,13 @@ public class Driver {
 	 */
 	public boolean canDeliver(double distanceKm, int orderSize) {
 
-		return available && Double.isFinite(distanceKm) && distanceKm >= 0 && orderSize > 0;
-	}
+
+        return available
+                && Double.isFinite(distanceKm)
+                && distanceKm >= 0
+                && orderSize > 0;
+    }
 }
+
+		
+
